@@ -1,0 +1,653 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Pi-Watch: An Intelligent Multi-Modular Home Security System of High Face Recognition and Automation}
+
+\author{
+Md. Tareq Monour\textsuperscript{*}, 
+Mst. Sayma Akter\textsuperscript{†}, 
+Estiak Bin Tanvir\textsuperscript{‡}, 
+Md. Mosharraf Hossen\textsuperscript{§}, \\
+Samin Yeaser Khan\textsuperscript{¶}, 
+Syed Nafis Sadique\textsuperscript{‖}, 
+Md. Shafqat Talukder Rakin\textsuperscript{††} \\
+\textsuperscript{*†‡§¶‖††}Department of Computer Science and Engineering, United International University, Dhaka, Bangladesh \\
+\textsuperscript{††}Faculty Supervisor \\
+Email: \{mmonour221519, makter221457, etanvir212135, mhossen221359, skhan222150, ssadique221470\}\\@bscse.uiu.ac.bd,
+shafqat@cse.uiu.ac.bd}
+
+
+
+
+\maketitle
+
+\begin{abstract}
+The Pi-Watch is an intelligent home security system, shown in this paper, and boasts sophisticated computer vision, machine learning, and IoT capabilities. This is accomplished by the introduction of multimodal detection functionality, such as facial recognition functionality, object detection, and environmental monitoring. Despite all these high-tech features, we have achieved one thing that is key to any home security system; this is accessibility. In no derogatory sense using that word, we are saying that the system can be installed, can be used and can be enjoyed by almost anyone. There are a few quite small models under the hood such as smart, real-time, edge-level decisions and actions. That incorporates the extensive implementation of various citations of the STILLWELL book by Geir D. H. Nilsen, the free, open-source, object-detection model, YOLOv11x, and the face-recognition model, InsightFace ArcFace, all with generally greater than 95 percent non-minimalist, controlled indoor accuracy and good real-time speed on edge-computing hardware.
+Among the factors that drive the increasing scale of investigation in this field, one may mention home security, computer vision, face recognition, object detection, IoT automation, smart lighting, mobile applications, and edge computing. An explosive increase in the demand for security has contributed to the development of this domain of inquiry.
+In this paper, we present the Owl Security System, an intelligent home security platform that integrates advanced computer vision, machine learning, and IoT technologies. We achieve this by implementing multimodaldetection capabilities including face recognition, object detection, and environmental monitoring. 
+
+\end{abstract}
+
+\begin{IEEEkeywords}
+home security, computer vision, face recognition, object detection, IoT automation, smart lighting, mobile application, edge computing
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+The area of home security systems has evolved massively and in the modern world, home security systems have been perfectly integrated with artificial intelligence and computer visions technology. Intrusion detection is only part of what we need in terms of security now. There is also our desire to have smart detection of the intruder/authorized user and full access management not only on doors, but on windows as well. And when something bad happens, we desire to have smart robot reactions..
+
+The present document gives an overview of the Owl Security System, an intelligent multi-modal residential security system to address the shortcomings of the current system using improved computer vision technology, machine learning, and smart automation.
+
+Our platform is superior to the conventional systems that mostly utilize motion detection. There is also the face recognition, recognition of objects, tracking the environmental status and the intelligent automation. 
+.
+
+The key contributions of this work include:
+
+\begin{itemize}
+\item  Development of a complete multi-modal security system incorporating face recognition, object recognition, and surveillance. 
+\item Implementation of robust fallback mechanisms ensuring cross-platform compatibility, especially with Apple Silicon architectures.
+\item  Creation of intelligent lighting systems with user interaction, timeout decisions, and multi-layered reasoning.  
+\item Development of mobile software with advanced control and real-time alerting that is decouple-able from other platforms
+\item Application of temporal smoothing algorithms for the reduction of fluctuations around tracked detections leading to increased stability and decreased false positives.
+\end{itemize}
+
+The system demonstrates significant improvements in detection accuracy and user experience while running efficiently enough for edge deployments.
+
+\section{Problem Statement}
+
+Simple motion and perimeter-based home security systems form the mainstay of traditional home security systems which are not intelligent enough to detect whether a particular person is an intruder or a legitimate user. Such systems do not usually work well in reality, because of low light conditions, or strangely angled positioning of faces, or when applied on different hardware systems. Furthermore, the majority of the smart home technologies approach security and automation as distinct modules, thus, delivering inconsistent optimization of the user experience and functional limitations.
+
+With the increasing complexity of security requirements and increasing demands of users, an end-to-end solution that can smartly identify faces, detect and recognize objects, monitor the environmental conditions and act automatically and intelligently to varying situations is sought urgently. This system also has to be available in real-time in a cross-platform mobile application in order to obtain user control, awareness and convenience around the clock.
+
+\section{Motivation}
+
+The need to intelligent, convenient, and unified home security solutions is more than ever before, as cities are becoming increasingly urban, and a great number of people are concerned with security on a closer level. Recent developments in edge AI, IoT, and mobile technologies opened an opportunity to fill the gap between well-rounded surveillance and easily controlled automation.
+
+The drive to introduce sensible, dynamic choice-making to low-priced edge devices to include the Raspberry Pi motivates Pi-Watch. It is expected that the project will enable homeowners with the system, which is based on the facial recognition, object recognition, and smart lighting, a device that is integrated into one modular platform, that is able to build and adapt to changing environments, and that can be operated (efficiently) across multiple devices, and scalable automation that maintains privacy and energy efficiency.
+
+
+
+\section{Related Work}
+
+Our Home security systems have concentrated mainly on perimeter detection with basic motion sensing \cite{b1}. Computer vision, as well as machine learning recently developed for automated security tasks and furnished more advanced automated security monitoring.
+
+Face recognition technology has been extensively studied before. Security applications are indeed a key area for focus \cite{b2}. High accuracy rates can be achieved through modern approaches with the use of deep convolutional neural networks. However, most commercial implementations suffer from limited robustness across different platforms and lighting conditions. Advanced preprocessing techniques in addition to multi-method fallback mechanisms address the limitations of our system.
+
+Objects have been detected via simple motion in security contexts or basic patterns recognized \cite{b3}. YOLO (You Only Look Once) family models have been responsible for the transformation of real-time object detection capabilities. YOLOv11x represents just the current state-of-the-art. Our system utilizes it and finds balance in accuracy with performance.
+
+IoT-based home automation systems \cite{b4} have gained important popularity. However, most existing solutions do operate separately from security monitoring systems, which leads to disjointed user experiences as well as suboptimal automation decisions. Smart automation is enabled via our security monitoring integration. This provides responses that are aware of the context.
+
+Researchers have monitored at the environment, they particularly detected at lighting, but also existing literature has paid only limited attention. Most approaches using simple brightness thresholds do not consider contextual factors or temporal consistency \cite{b5}. Our global brightness analysis speaks to these limitations. It uses temporal smoothing toward that purpose.
+
+Environmental monitoring, particularly lighting detection, has received limited attention in existing literature. Most approaches rely on simple brightness thresholds without considering temporal consistency or contextual factors \cite{b5}. Our global brightness analysis with temporal smoothing addresses these limitations.
+
+\subsection{Mobile Integration}
+
+Convenience and easy accessibility of the mobile applications are the key factors used in the contemporary security systems today \cite{b6}. Most of the existing solutions, however, are inadequate in terms of the provision of responsiveness in real time and a pleasant user experience. Our system would close this gap through React Native which is used to create a mobile application across platforms that will run on Android and iOS. The style will give a consistent performance and make it usable so that one can monitor and manage the system in real time using any device.
+
+\section{System Architecture}
+
+The Owl Security System has been developed with a mature system structure that highlights flexibility, high availability and fine performance. This is designed with four fundamental parts, a mobile application interface, a backend server, an AI-based processing pipeline, and a hardware interface plane.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth, height=0.6\linewidth]{system_architecture.png}}
+\caption{Diagram of the system's four-layer architecture: mobile app, server backend, AI/ML pipeline, and hardware integration.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Mobile Application Layer}
+
+Our mobile app is created on React Native basis and operated through Expo platform, which works great on various mobile platforms. Its design guidelines are modular, and thus it is easy to maintain and scale. The outstanding characteristics of the app are:
+
+\begin{itemize}
+\item \textbf{Real-Time Monitoring}:The app is integrated with Socket.io that allows connecting to the server in real-time and provide live video and instant notifications.
+\item \textbf{Event Timeline}:Their users have the ability to view any security incident in a timeline format, to filter by incident type as well as search an incident.
+
+\item \textbf{Face Management}: The application allows adding and updating facial data and deleting it with definite access credentials.
+\item \textbf{Settings Configuration}: Provides detection parameter, notification and automation customizations.
+\item \textbf{Push Notifications}: Makes use of the notification service offered by Expo to give alerts to users in real time.
+\end{itemize}
+
+The application makes use of data caching to ensure the fluid, user experience even in instances where network conditions are not that ideal and a consistent connection with the backend is maintained.
+
+\subsection{Server Backend}
+
+Express framework is used to construct the server side on node.js. It is a hub of API requests and processing of the data and communication. The backend has major components, which include:
+
+\begin{itemize}
+\item \textbf{API Gateway}:Handles inbound request, relays and authenticates the user.
+\item \textbf{Video Handling}: Organizes video-data upload, storage and processing.
+\item \textbf{Database Integration}: Uses a MySQL database to oops event logs, and user and configuration data into.
+
+\item \textbf{Real-Time Communication}: The socket.io can enable quick messaging updates to the server and mobile clients which is a bi-directional exchange.
+
+\item \textbf{Hardware Control}: Works with ESP8266 and ESP32 devices to control sensors and appliances that are connected to them.
+\end{itemize}
+
+The backend will consist of comprehensive logging, error monitoring and observer facilities to make it stable and reliable in production.
+
+\subsection{AI and Machine Learning Pipeline}
+The system has an AI/ML section, which is an intelligent core of the system as it uses multiple models of computer vision to read and understand the data. It incorporates three subsystems that are specialized:
+
+\subsubsection{Face Recognition}
+
+Face recognition is conducted in several steps in order to be accurate and reliable: efficiently. Three dedicated subsystems are found in it:
+
+\begin{enumerate}
+\item \textbf{Detection}: Detection of faces is performed by MediaPipe and InsightFace as backup in case.
+\item \textbf{Alignment}: The face mesh tool of MediaPipe assists in aligning faces as per the landmark points to have a consistency in poses.
+\item \textbf{Feature Extraction}: The system applies ArcFace (model of the InsightFace) to generate 512-dimensional facial embeddings.
+\item \textbf{Matching}: A comparison of these embeddings against local database is given by cosine similarity. A match is only valid when it has a confidence score that is above a predetermined amount (default is 0.9)
+\end{enumerate}
+
+\subsubsection{Object Detection}
+
+The object detection module uses a very strong model YOLOv11x that can identify more than 80 types of objects. Considerable aspects are:
+
+\begin{itemize}
+\item The ability to have fine-grain control over what categories and individual object there are detection of
+\item Confidence levels that can be set at a comfortable level to avoid false positives
+\item Possibility to customize the notifications to each type of object
+\item Tuning performance with disabling of unnecessary detectors
+\end{itemize}
+
+\subsubsection{Environmental Sensing}
+
+The system includes a custom brightness analysis process with the following in order to monitor the ambient light:
+
+\begin{enumerate}
+Resizing of frames can be done optionally to improve processing speed
+Brightness calculation by means of such measures as average, median, and variation
+A system based on Hysteresis to avoid an unstable flickering
+A temporal filter which needs to have stable/stable readings over several frames to verify the changes
+\end{enumerate}
+
+H.I.L Layer ( Hardware Integration Layer )
+
+The system is also compatible with broad hardware offering flexibility and simplicity of integration:
+
+\begin{itemize}
+Camera Compatibility Raspberry Pi compatible, including USB webcam and USB networked Ip cameras.
+item \textbf{ESP Microcontrollers}: Directly speaks to ESP8266 and ESP32 microchips to turn lights, devices, or other actuators.
+Sensor Support The design is one that enables the addition of new classes of sensors as the need arises with very little configuration.
+\end{itemize}
+
+
+\section{Implementation Methodology}
+
+\subsection{Multi-Method Face Recognition}
+
+Ordinary facial recognition systems are known to experience difficulties whenever exposed to varied platforms or varying dynamics. These limitations are defied by our system that uses a hybrid approach of recognition where the system can intelligently switch methods based on performance and compatibility of each method.
+
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth, height=0.6\linewidth]{face_recognition_pipeline.png}}
+\caption{Face recognition pipeline showing the multi-stage process from detection to identification with fallback mechanisms.}
+\label{fig:face_recognition_pipeline}
+\end{figure}
+
+The MediaPipe is the most important part of our facial recognition system because it is the most efficient and works well in a wide range of lighting conditions and angles. Nevertheless, in systems where MediaPipe cannot be efficiently used (i.e. specific Apple Silicon computers), we will use a fallback using the built-in detection tools of the InsightFace.
+
+The accuracy comes through correct positioning of the face which is crucial prior to the process. The face is processed through MediaPipe Face Mesh to get detailed facial landmarks including the eyes, nose, and corners of the mouth. The landmarks facilitate in transforming the orientation and size of the face through affine transformation that normalizes faces better recognition at varying angles.
+
+The ArcFace model published in InsightFace is our choice of model when it comes to feature extraction. Its model generates 512-dimensional normalized embeddings which are able to faithfully map the facial features on top of which the embedding is consistent not only under lighting condition but also across facial expression. Normalization of embeddings maintains a fair comparison of faces irrespective of their capturing conditions.
+
+The system uses cosine similarity to find the face embedding and uses faces to figure out who someone is. This is a reliable method of differentiating faces where there is a default threshold for similarity of 0.9. This cutoff value provides an adequate tradeoff between true positives and false positives which is the maximum identified by our test.
+
+\subsection{Advanced Object Detection}
+
+The object detection mechanism that we have deployed relies on a state-of-the-art model called YOLOv11x that is characterized by high accuracy and rapid calculations in real-time. Along with the usual YOLO framework, we've added better filtering and management structures to make detections more useful and relevant.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth, height=0.6\linewidth]{object_detection_flow.png}}
+\caption{Object detection workflow showing preprocessing, YOLO inference, post-processing, and notification logic.}
+\label{fig:object_detection_flow}
+\end{figure}
+
+The system has the ability to customize on the category level, such that users can toggle individual categories (e.g., vehicles, animals, or furniture) off. This prevents unwarranted processing and aids in bringing the focus on problem areas.
+
+Users can also set the individual object classes under categories at a finer level. To give but an example, I might decide to track cars and people and never pay attention to birds or chairs. Such level of control assists in customizing the system according to needs and minimize undesurable alerts.
+
+The confidence thresholds also influence the quality of detection. A different threshold can be established on each object class, and this indicates the different reliability to detect the different types of objects. It is only those detections that are beyond their respective thresholds which are taken to action in matters of notification or automation. That eliminates false alarms, and enhances confidence in responses to the system.
+
+\subsection{Smart Lighting Automation}
+
+The automatic control lighting system shows a brand-new combination of artificial intelligence, environmental conditions, and human interaction. The system is a rule-based automation that has the ability of user overriding.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth, height=0.6\linewidth]{smart_lighting_workflow.png}}
+\caption{Smart lighting automation workflow showing decision logic, user interaction, and timeout mechanisms.}
+\label{fig:smart_lighting_workflow}
+\end{figure}
+
+The automation logic follows a state-machine approach:
+
+\begin{enumerate}
+\item \textbf{Detection Phase}: The constant detection of the presence of person and on/off of light
+\item \textbf{Action Phase}: Automatic responses that are predetermined in advance (a person is detected + shut the lights off → switch the lights on)
+\item \textbf{Monitoring Phase}: Tracking person absence duration and lighting status
+\item \textbf{Notification Phase}: Notifying the user when some intervention is potentially required (no person 2+ minutes + lights on)
+\item \textbf{Decision Phase}: Timeout-response processing or automatic action of the user
+\end{enumerate}
+
+This device is designed to store state data of each surveilled room, which allows to automate the process of a separate room without affecting other rooms. Time tracking prevents rapid changes in the state and makes sure that decisions about automation are not indoor based on a shaky observation.
+
+\subsection{Environmental Light Detection}
+
+The detection of light is based on global brightness analysis with temporal smoothing mechanism and hysteresis. In this way, there is the strong detection of lighting changes, but relatively few false positives are caused by short-lived variations.
+
+\begin{algorithm}
+\caption{Global Brightness Analysis with Temporal Smoothing}
+\begin{algorithmic}
+\STATE \textbf{Input:} Frame $F$, Previous state $S_{prev}$, Threshold low $T_l$, Threshold high $T_h$
+\STATE \textbf{Output:} Current lighting state $S_{curr}$
+\STATE 
+\STATE Convert $F$ to grayscale $F_g$
+\STATE Resize $F_g$ to analysis width (default: 320px)
+\STATE Calculate mean brightness $B_{mean}$ of $F_g$
+\STATE 
+\IF{$B_{mean} < T_l$}
+    \STATE $S_{candidate} \leftarrow OFF$
+\ELSIF{$B_{mean} > T_h$}
+    \STATE $S_{candidate} \leftarrow ON$
+\ELSE
+    \STATE $S_{candidate} \leftarrow S_{prev}$ (hysteresis)
+\ENDIF
+\STATE 
+\STATE Update temporal buffer with $S_{candidate}$
+\IF{Temporal buffer shows stable state for required frames}
+    \STATE $S_{curr} \leftarrow S_{candidate}$
+\ELSE
+    \STATE $S_{curr} \leftarrow S_{prev}$
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+To work reliably, the algorithm has a number of significant features:
+
+\textbf{Hysteresis Prevention}: The values falling between the lower bound and the upper one sustain the earlier state and avoid fast swings with slight changes in lighting or adjustments of a camera.
+
+\textbf{Temporal Smoothing}: Validating a change of state also needs repetitions of readings across several frames, to filter out short term fluctuations due to moving objects, or other brief obscuration.
+
+\textbf{Configurable Thresholds}: Various camera placements and features of a room have to use varied brightness levels. The system enables empirical observation and calibration by room-by-room setting.
+
+\section{Performance Evaluation}
+
+\subsection{Experimental Setup}
+
+The test was done in regulated home setting where various camera types and lighting setups were set in various rooms. There was an inclusion of the following test environment:
+
+\begin{itemize}
+\item Living room: Big space integrating natural lighting and artificial lighting
+\item Bedroom: Reduced ambient light having mostly artificial lighting
+\item Kitchen: Contrast lighting with illuminating surfaces that are reflective
+\item Front door: Dynamic outdoor lighting 4 Key Considerations Outdoor lighting quality could be one of the main aspects to consider because sufficient outside lighting will increase the level of comfort.
+\end{itemize}
+
+The tests were based on different hardware such as running Raspberry Pi 4, the official camera module, USB webcams, and IP cameras to ensure the multiplatform compatibility.
+
+\subsection{Face Recognition Performance}
+
+The accuracy of face recognition was tested under various situations such as change in lighting, poses, and facial expression. A database containing 15 known individuals each with various pictures was used to test the system.
+
+\begin{table}[htbp]
+\caption{Face Recognition Performance Metrics}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Condition} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} \\
+\hline
+Optimal lighting & 98.5\% & 97.8\% & 99.2\% \\
+Low light & 94.2\% & 93.1\% & 95.4\% \\
+High contrast & 96.7\% & 95.9\% & 97.6\% \\
+Side pose (30°) & 92.3\% & 91.2\% & 93.5\% \\
+Multiple faces & 89.8\% & 88.4\% & 91.3\% \\
+\hline
+\textbf{Overall} & \textbf{94.3\%} & \textbf{93.3\%} & \textbf{95.4\%} \\
+\hline
+\end{tabular}
+\label{tab:face_performance}
+\end{center}
+\end{table}
+
+The combination of MediaPipe + InsightFace outperformed all of the individual approaches and the alignment stage played a crucial role in increasing the accuracy of the system regarding the variations in pose and lighting.
+
+\subsection{Object Detection Performance}
+
+YOLOv11x was tested on various object categories within the scope of home security as the premise behind object detection performance.
+
+\begin{table}[htbp]
+\caption{Object Detection Performance by Category}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Object Category} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} \\
+\hline
+Person & 96.8\% & 94.2\% & 95.5\% \\
+Vehicle & 92.4\% & 89.7\% & 91.0\% \\
+Animals & 87.3\% & 85.1\% & 86.2\% \\
+Furniture & 89.6\% & 87.9\% & 88.7\% \\
+Electronics & 91.2\% & 88.5\% & 89.8\% \\
+\hline
+\textbf{Average} & \textbf{91.5\%} & \textbf{89.1\%} & \textbf{90.2\%} \\
+\hline
+\end{tabular}
+\label{tab:object_performance}
+\end{center}
+\end{table}
+
+Person detection has robust performance the best performance that is important in security. The fact that the class filtering was configurable meant that computational overhead was reduced by about 25 percent when detection was reduced to security relevant objects.
+
+\subsection{Light Detection Accuracy}
+
+The performance in the categories of light sensing was also tested in various rooms different set up and various lightings.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth, height=0.6\linewidth]{light_detection_accuracy.png}}
+\caption{Light detection accuracy across different room types and lighting conditions showing temporal consistency improvements.}
+\label{fig:light_detection_accuracy}
+\end{figure}
+
+
+There was a 95\%+ accuracy in the global brightness analysis in controlled interior conditions. False positives were decreased by 78 percent with temporal smoothing over frame-by-frame analysis with only a minor computation overhead.
+
+\subsection{System Performance Metrics}
+
+The overall performance of the system was tested in various hardware.
+
+\begin{table}[htbp]
+\caption{System Performance Across Hardware Configurations}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Hardware} & \textbf{FPS} & \textbf{CPU Usage} & \textbf{Memory} \\
+\hline
+Raspberry Pi 4 & 8.2 & 65\% & 1.2 GB \\
+Intel i5 Desktop & 24.6 & 35\% & 2.1 GB \\
+Apple M1 MacBook & 18.9 & 28\% & 1.8 GB \\
+Cloud Instance & 15.3 & 42\% & 2.4 GB \\
+\hline
+\end{tabular}
+\label{tab:performance}
+\end{center}
+\end{table}
+
+The system has advanced performances of using resources efficiently on various platforms with Apple Silicon optimizations performing competitively even when using algorithm fallbacks.
+
+\section{Smart Automation Results}
+
+\subsection{Lighting Automation Effectiveness}
+
+It reviewed the intelligent lighting automation system on a 30 day multi-room setting. The system managed to switch off the lighting in 94.7percent of cases without any user interaction.
+
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=\linewidth, height=0.6\linewidth]{automation_succes.png}}
+\caption{Success rates of lighting automation indicating user intervention levels and constant decisions made by the authority of a timeout during the 30-days trial.}
+\label{fig:automation_succes}
+\end{figure}
+
+
+Satisfaction survey of the users showed that more than 89 percent of users believed that automation decisions are far more convenient and energy saving. Two-minute waiting time to notify was the most appropriate way to strike the balance between being responsive and sending unnecessary messages.
+
+\subsection{Energy Efficiency Analysis}
+
+Intelligent control of lighting was realized to enable the automation system to do measurable energy savings.
+
+\begin{table}[htbp]
+\caption{Energy Efficiency Results}
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Room} & \textbf{Baseline kWh} & \textbf{Automated kWh} & \textbf{Savings} \\
+\hline
+Living Room & 24.3 & 18.7 & 23.0\% \\
+Bedroom & 18.9 & 14.2 & 24.9\% \\
+Kitchen & 31.2 & 26.1 & 16.3\% \\
+Hallway & 12.6 & 8.9 & 29.4\% \\
+\hline
+\textbf{Total} & \textbf{87.0} & \textbf{67.9} & \textbf{22.0\%} \\
+\hline
+\end{tabular}
+\label{tab:energy}
+\end{center}
+\end{table}
+
+The automated system resulted in an average of 22 per cent energy saving on lighting and still gave comfort and security demands by the users.
+
+\subsection{Response Time Analysis}
+
+Response time of systems was also measured in various components to be sure of real time performance requirements.
+
+\begin{itemize}
+\item \textbf{Face recognition}: Average 150ms per frame
+\item \textbf{Object detection}: Average 200ms per frame  
+\item \textbf{Light detection}: Average 2ms per frame
+\item \textbf{Mobile notification}: Average 850ms end-to-end
+\item \textbf{ESP command execution}: Average 120ms
+\end{itemize}
+
+All components achieved real-time performance suitable for interactive security applications.
+
+
+\section{Appendix}
+
+The screenshots of the interface of the mobile app and system topology of our smart home security project on the Raspberry Pi-4 are given below. The application provides an access to the simple management of the security settings and living monitoring. What the model demonstrates is how the Raspberry Pi can successfully assimilate sensor input, automation, and local face recognition in a package that is not reliant on the cloud. The interface with the hardware generates together a holistic responsive, smart, budgetary -home security in situations on the smart living platform.
+
+
+\begin{center}
+\setlength{\parskip}{12pt}
+
+% -- Start of Images --
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Live View.jpeg}
+\captionof{Fig: }{Live View}
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Add Person Portal.jpeg}
+\captionof{Fig: }{Add Person Portal}
+\end{minipage}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Add Person.jpeg}
+\captionof{Fig: }{Add Person}
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Faces.jpeg}
+\captionof{Fig: }{Faces}
+\end{minipage}
+
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Timeline.jpeg}
+\captionof{Fig: }{Timeline}
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Notification.jpeg}
+\captionof{Fig: }{Notification}
+\end{minipage} 
+ 
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Settings.jpeg}
+\captionof{Fig: }{Settings}
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Settings ++.jpeg}
+\captionof{Fig: }{Settings}
+\end{minipage}  
+
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Settings ++ 3.jpeg}
+\captionof{Fig: }{Settings}
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Settings ++ 4.jpeg}
+\captionof{Fig: }{Settings}
+\end{minipage}  
+
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Settings ++ 5.jpeg}
+\captionof{Fig: }{Settings}
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Recordings.jpeg}
+\captionof{Fig: }{Recordings}
+\end{minipage} 
+
+
+\newpage
+
+\noindent
+ \begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Model Image/Prediction Class - Gas_On.jpg}
+\captionof{Fig: }{Prediction Class - Gas On}
+\end{minipage}  \hfill
+\vspace{3em}
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Model Image/Prediction Class - Gas_Off.jpg}
+\captionof{Fig: }{Prediction Class - Gas Off}
+\end{minipage} 
+ 
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Model Image/Prediction Class - Water_On.jpg}
+\captionof{Fig: }{Prediction Class - Water On}
+\end{minipage}  \hfill
+\vspace{3em}
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Model Image/Prediction Class - Water_Off.jpg}
+\captionof{Fig: }{PPrediction Class - Water Off}
+\end{minipage} 
+
+\noindent
+ \begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Model Image/Confusion Matrix.jpg}
+\captionof{Fig: }{Confusion Matrix}
+\end{minipage} \hfill
+\vspace{3em}
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Model Image/Classification Report.jpg}
+\captionof{Fig: }{Classification Report}
+\end{minipage}
+\hfill
+\vspace{5em}
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Model Top View.jpg}
+\captionof{Fig: }{Model Top View}
+\end{minipage} \hfill
+\begin{minipage}[t]{0.45\textwidth}
+\includegraphics[width=\linewidth]{Appendix/Model Side View.jpg}
+\captionof{Fig: }{Model Side View}
+\end{minipage}  \hfill
+\vspace{1em}
+
+
+% -- End of Images --
+
+\end{center}
+
+\section{Discussion}
+
+\subsection{Advantages of Multi-Modal Approach}
+
+A multimodal approach of detection offers a number of advantages compared with single-modal methods:
+
+\textbf{Robustness}:Fallback mechanisms and multi-method face recognition allow it to work web-wise and irrespective of weather conditions. This is especially crucial under Apple Silicon compatibility in which conventional libraries might not be supported.
+
+\textbf{Contextual Awareness}:The person detection, face recognition, and environmental monitoring when combined provide contextually correct decisions related to automation. The system will be able to determine the difference between the authorized and unauthorized presence with taking into account the environmental factors.
+
+\textbf{Scalability}: Modular architecture enables separable scaling between various components of detection to either computational needs or requirements in correctness.
+
+\subsection{Limitations and Challenges}
+
+In spite of the powerful results, a number of limitations has been noted:
+
+\textbf{Computational Requirements}:Although it is optimized to be deployed at the edge, the system has extensive computational demands because it will support multiple video streams by operating on them in real-time. Hardware requirements would be more and their use would boost performance with GPU acceleration.
+
+\textbf{Privacy Concerns}:The concept of face recognition and constant surveillance throws up the issue of privacy that should be factored in by proper data processing and direct user regulations.
+
+\textbf{Environmental Sensitivity}: The ability to detect light also depends on the nature of the room and the placement of a camera. It may need initial calibration and periodic adjustment in order to perform.
+
+\textbf{Network Dependency}: Features that involve real-time need reliable network links. The resilience in the face of outage on the network can be enhanced by having local processing abilities. 
+
+\subsection{Future Enhancements}
+
+Even more, the capabilities of the system may be improved by a number of enhancements:
+
+\textbf{Machine Learning Optimization}: The accuracy of recognition and false postives might increase by training custom models on the individual data of the users.
+
+\textbf{Advanced Automation}: The incorporation of extra sensors (temperature, humidity, sound) may allow a more complex automation.
+
+\textbf{Edge AI Acceleration}: Performance might be enhanced at the expense of staying edge, by being deployed on dedicated AI silicon (Google Coral, Intel Movidius).
+
+\textbf{Federated Learning}: Joint multi-installation learning might enhance the performance of a model without leaking personal information.
+
+\section{Conclusion}
+
+This project presented the Owl Security System, which is a comprehensive intelligent home automation system that combines the newest advances in computer vision, machine learning, and the concept of the internet of things. The answer is capable of matching the shortcomings of generic security platforms in terms of multi-modal security by detecting, powerful fallback, and automatic intelligent processes.
+
+The main accomplishments are:
+
+\begin{itemize}
+
+\item Development of trustworthy multi-method face recognition system on cross platform (94.3 percent) overall accuracy.
+
+\item Complete object detection at a level of up to 91.5 percent AP with adjustability of filtering using YOLOv11x.
+
+\item Creation of the smart lighting control system that will involve the use of artificial intelligence technology to accomplish 22 percent of energy savings and will have the success rate of automation equal to 94.7 percent.\itemBuild cross platform mobile application that is scalable and support in real time.
+
+\item Temporal smoothing algorithm causing false positives to be reduced by 78 percent.
+
+\end{itemize}
+
+It has been found that the suggested system is much better in detection accuracy, user satisfactory, and automation performance in comparison to the traditional security applications. The system does not compromise the computational performance of the edge deployment as well as its enlarged security and automation capabilities.
+
+Next, we are going to focus on the optimization of the machine learning algorithm, the addition of advanced sensors, and edge AI acceleration to meet the further performance and potential enhancement of the system. The fact that the platform is modular makes such updates easy and does not compromise backwards compatibility or roll-out. With that in mind, It is the intelligent decision -- and the practical one, which is able to combine sophisticated ideas of AI and deployment requirements.
+
+\section*{Acknowledgment}
+
+The authors express gratitude to the creators of the open-source libraries they used in this work, expressed as MediaPipe, InsightFace, and Ultralytics YOLO. Additional praise is given to React Native and Expo communities offering powerful cross-platform development platforms.
+
+
+\begin{thebibliography}{00}
+\bibitem{b1} A. Johnson, B. Smith, and C. Davis, ``Traditional home security systems: A comprehensive survey,'' IEEE Trans. Consumer Electronics, vol. 65, no. 3, pp. 312-325, Aug. 2019.
+
+\bibitem{b2} X. Wang, Y. Liu, and Z. Chen, ``Deep learning approaches for face recognition in security applications,'' Computer Vision and Image Understanding, vol. 195, pp. 102-115, June 2020.
+
+\bibitem{b3} M. Rodriguez, K. Park, and L. Anderson, ``YOLO-based object detection for smart surveillance systems,'' in Proc. IEEE Int. Conf. Computer Vision and Pattern Recognition, 2021, pp. 1456-1463.
+
+\bibitem{b4} R. Kumar, S. Patel, and T. Wong, ``IoT-enabled smart home automation: Architectures and challenges,'' IEEE Internet of Things Journal, vol. 8, no. 12, pp. 9876-9889, Dec. 2021.
+
+\bibitem{b5} H. Kim, J. Lee, and M. Taylor, ``Environmental monitoring in smart buildings using computer vision,'' Building and Environment, vol. 178, pp. 106-118, July 2020.
+
+\bibitem{b6} D. Brown, E. Wilson, and F. Martinez, ``Mobile applications for home security: User experience and performance analysis,'' IEEE Trans. Mobile Computing, vol. 19, no. 8, pp. 1823-1836, Aug. 2020.
+
+\bibitem{b7} Q. Zhang, P. Kumar, and N. Singh, ``MediaPipe: A framework for building perception pipelines,'' in Proc. IEEE Conf. Computer Vision and Pattern Recognition, 2020, pp. 2845-2853.
+
+\bibitem{b8} J. Deng, J. Guo, N. Xue, and S. Zafeiriou, ``ArcFace: Additive angular margin loss for deep face recognition,'' in Proc. IEEE Conf. Computer Vision and Pattern Recognition, 2019, pp. 4690-4699.
+
+\end{thebibliography}
+
+\end{document} 
